@@ -67,3 +67,5 @@ node_modules/
 /primefaces-theme/target/
 /primefaces-coverage/target/
 /primefaces/src/main/frontend/
+
+.flattened-pom.xml
