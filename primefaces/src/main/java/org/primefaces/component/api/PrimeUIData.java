@@ -35,11 +35,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import javax.faces.FacesException;
-import javax.faces.application.ProjectStage;
 import javax.faces.component.UIComponent;
 import javax.faces.component.visit.VisitCallback;
 import javax.faces.component.visit.VisitContext;
@@ -69,14 +67,7 @@ public class PrimeUIData extends UIDataPatch {
                 // if not set by xhtml, we need to check the type of the value binding
                 Class<?> type = ELUtils.getType(context, getValueExpression("value"), this::getValue);
 
-                if (type == null) {
-                    if (LOGGER.isLoggable(Level.WARNING) && context.isProjectStage(ProjectStage.Development)) {
-                        LOGGER.warning("Unable to automatically determine the `lazy` attribute, fallback to false. "
-                                + "Either define the `lazy` attribute on the component or make sure the `value` attribute doesn't resolve to `null`. "
-                                + "clientId: " + getClientId());
-                    }
-                }
-                else {
+                if (type != null) {
                     lazy = LazyDataModel.class.isAssignableFrom(type);
                 }
             }
