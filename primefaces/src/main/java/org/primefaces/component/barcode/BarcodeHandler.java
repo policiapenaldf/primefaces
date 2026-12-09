@@ -70,7 +70,8 @@ public class BarcodeHandler extends BaseDynamicContentHandler {
             Map.entry("datamatrix", DataMatrix::new),
             Map.entry("ean13", () -> new Ean(Ean.Mode.EAN13)),
             Map.entry("ean8", () -> new Ean(Ean.Mode.EAN8)),
-            Map.entry("int2of5", Code2Of5::new),
+            // Interleaved 2 of 5, as Barcode4J did; the Okapi default constructor is Matrix 2 of 5
+            Map.entry("int2of5", () -> new Code2Of5(Code2Of5.ToFMode.INTERLEAVED)),
             Map.entry("pdf417", Pdf417::new),
             Map.entry("postnet", Postnet::new),
             Map.entry("qr", QrCode::new),
